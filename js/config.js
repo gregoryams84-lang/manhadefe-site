@@ -5,10 +5,11 @@
 window.MDF_CONFIG = {
   site: 'https://manhadefe.com.br',
 
-  // Teste grátis e preço, iguais nas duas lojas.
+  // Android: 3 dias grátis no app, sem cartão (versão 9); depois a assinatura,
+  // com diasGratis de teste da Play. iPhone: compra única de R$ 39,90, sem assinatura.
   diasGratis: 7,
   preco: 'R$ 39,90',       // plano anual
-  precoMensal: 'R$ 4,50',  // plano mensal
+  precoMensal: 'R$ 4,49',  // plano mensal
 
   lojas: {
     android: {

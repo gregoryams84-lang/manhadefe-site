@@ -10,7 +10,7 @@
   var SITE = C.site || location.origin;
   var DIAS = C.diasGratis || 7;
   var PRECO = (C.preco || 'R$ 39,90').replace(/ /g, ' '); // "R$" nunca separa do valor
-  var PRECO_MES = (C.precoMensal || 'R$ 4,50').replace(/ /g, ' ');
+  var PRECO_MES = (C.precoMensal || 'R$ 4,49').replace(/ /g, ' ');
   var raiz = document.documentElement;
 
   var TEXTO_CONSENTIMENTO = 'Quero receber um único e-mail avisando quando o Manhã de Fé estiver na loja. Depois do aviso, meu e-mail é apagado.';
@@ -106,7 +106,7 @@
   var plataformas = document.querySelector('[data-texto-plataformas]');
   if (plataformas) {
     if (noAr.android && noAr.iphone) plataformas.textContent = 'Sim, nos dois: Google Play e App Store.';
-    else if (noAr.android) plataformas.textContent = 'No Android já está no Google Play. Em breve no iPhone: deixe seu e-mail na fila de espera e avisamos no dia em que sair.';
+    else if (noAr.android) plataformas.textContent = 'No Android já está no Google Play. Em breve no iPhone, como compra única de R$ 39,90 na App Store, sem assinatura: deixe seu e-mail na fila de espera e avisamos no dia em que sair.';
     else if (noAr.iphone) plataformas.textContent = 'No iPhone já está na App Store. No Android chega logo depois: entre na fila de espera e mandamos um aviso.';
   }
 
@@ -178,8 +178,13 @@
     if (faltam.length) {
       partes.push(formAvise(faltam.length === 2 ? 'ambas' : faltam[0], noArAqui.length > 0));
     }
-    partes.push('<p class="baixar-preco">' + (noArAqui.length ? '' : 'Quando sair: ') +
-      DIAS + ' dias grátis. Depois, ' + PRECO + ' por ano ou ' + PRECO_MES + ' por mês, com renovação automática.</p>');
+    if (aparelho === 'iphone' && !noAr.iphone) {
+      // iPhone: compra única na App Store, sem assinatura (decisão de 30/11).
+      partes.push('<p class="baixar-preco">Quando sair no iPhone: compra única de ' + PRECO + ' na App Store, sem assinatura.</p>');
+    } else {
+      partes.push('<p class="baixar-preco">' + (noArAqui.length ? '' : 'Quando sair: ') +
+        '3 dias grátis, sem cartão. Depois, assinatura com ' + DIAS + ' dias grátis na loja: ' + PRECO + ' por ano ou ' + PRECO_MES + ' por mês, com renovação automática.</p>');
+    }
     el.innerHTML = partes.join('');
 
     var alvo = el.querySelector('[data-qr]');
