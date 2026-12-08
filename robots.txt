@@ -8,5 +8,6 @@ Disallow: /youtube/
 Disallow: /whatsapp/
 Disallow: /kwai/
 Disallow: /convite/
+Disallow: /es/invitacion/
 
 Sitemap: https://manhadefe.com.br/sitemap.xml
