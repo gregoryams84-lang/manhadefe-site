@@ -13,7 +13,7 @@
     'crente', 'gospel', 'terco', 'rosario', 'missa', 'culto', 'santo', 'santa', 'hino', 'orac',
     'igreja', 'padre', 'pastor', 'bispo', 'bibli', 'jesus', 'deus', 'crist', 'devoc', 'novena',
     'salmo', 'louvor', 'relig', 'paroqui', 'santinh',
-    'dios', 'iglesia', 'misa', 'virgen', 'guadalupe', 'senor', 'sacerdot', 'obispo', 'parroqui', 'himno', 'alabanza'];
+    'dios', 'iglesia', 'misa', 'virgen', 'guadalupe', 'senor', 'sacerdot', 'obispo', 'parroqui', 'himno', 'alabanza', 'creyent', 'plegaria'];
   var NOMES_DO_APP = ['desconhecida', 'google-ads', 'google-play'];
   var MAXIMO = 36;
 
